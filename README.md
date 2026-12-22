@@ -1,9 +1,16 @@
-
 # MDD — Monde de Dev
 
 Application web full-stack permettant à des développeurs de partager des articles autour de thèmes techniques, de s'abonner aux thèmes qui les intéressent et d'échanger dans les commentaires.
 
 Projet réalisé dans le cadre du parcours **Développeur Java / Angular d'OpenClassrooms**.
+
+## En bref
+
+- Architecture monorepo : API Spring Boot, interface Angular et collection Postman.
+- Authentification et contrôle d'accès avec Spring Security et JWT.
+- Tests unitaires, d'intégration et end-to-end avec des environnements H2 dédiés.
+
+[Installation](#installation) · [API REST](#api-rest) · [Tests](#tests)
 
 ## Fonctionnalités
 
@@ -249,6 +256,10 @@ Cypress cible **`http://localhost:4200`** via `front/cypress.config.ts`. Le fron
 
 > Contrairement à `data.sql`, le script `data-e2e.sql` est chargé automatiquement **uniquement** lorsque le profil `e2e` est activé.
 
+## Vérification de la qualité
+
+Les commandes ci-dessus permettent de reproduire localement les tests. Aucun workflow GitHub Actions n'est présent à la racine du dépôt dans cette révision : la validation automatisée en CI reste une amélioration possible.
+
 ## Points de dépannage
 
 - **Échec de connexion MySQL** : vérifier que MySQL fonctionne, que `mdd` existe, que `mdd_app` possède les droits nécessaires et que `MDD_DB_PASSWORD` est défini dans le terminal du backend.
@@ -257,4 +268,3 @@ Cypress cible **`http://localhost:4200`** via `front/cypress.config.ts`. Le fron
 - **Réponse `401 Unauthorized`** : vérifier le jeton JWT et la configuration des variables Postman.
 - **Frontend inaccessible** : vérifier que `npm start` fonctionne sur le port `4200`.
 - **Échec des tests Cypress** : vérifier que le backend est lancé avec le profil `e2e`, que le frontend est disponible et que les ports `8080` et `4200` ne sont pas occupés par d'autres applications.
-
